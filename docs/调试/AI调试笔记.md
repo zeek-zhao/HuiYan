@@ -9,6 +9,12 @@
 - 宿主机可能未安装 `jq`；脚本优先使用纯 Shell，解析 JSON 时使用语言标准库，不把 `jq` 设为必需依赖。
 - 工作区最初没有 Git 元数据，已初始化仓库；提交作者配置为 `Zeek Zhao <zeek.zhao@foxmail.com>`。
 
+## Compose 项目目录与构建上下文
+
+- 症状：`docker compose build` 报错 `lstat .../work/deploy: no such file or directory`。
+- 根因：脚本显式设置 `--project-directory` 为仓库根后，Compose 中的相对 `build.context: ..` 按项目根解析到了仓库父目录。
+- 解决：Compose 文件中将上下文设为 `.`，Dockerfile 路径仍相对仓库根；随后 `./scripts/ci.sh` 与 `./scripts/dev.sh up` 验证通过。
+
 ## 问题记录模板
 
 ### 标题：可检索的症状

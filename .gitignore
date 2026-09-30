@@ -1,0 +1,9 @@
+.env
+!.env.example
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+web/node_modules/
+web/dist/
+*.log
