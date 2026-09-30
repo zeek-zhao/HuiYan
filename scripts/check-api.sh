@@ -18,5 +18,5 @@ docker run --rm \
 	fi
 	go test ./...
 	go vet ./...
-	go build ./cmd/api
+	go build -o /tmp/huiyan-api-check ./cmd/api
 '
