@@ -3,6 +3,8 @@ package httpapi
 import (
 	"encoding/json"
 	"net/http"
+
+	"huiyan/internal/market"
 )
 
 type healthResponse struct {
@@ -10,8 +12,16 @@ type healthResponse struct {
 }
 
 func NewRouter() http.Handler {
+	return NewRouterWithProvider(market.DemoQuoteProvider{})
+}
+
+func NewRouterWithProvider(provider market.QuoteProvider) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", healthHandler)
+	mux.HandleFunc("GET /api/v1/market/summary", summaryHandler(provider))
+	mux.HandleFunc("GET /api/v1/stocks", stocksHandler(provider))
+	mux.HandleFunc("GET /api/v1/stocks/{symbol}", stockHandler(provider))
+	mux.HandleFunc("GET /api/v1/stocks/{symbol}/series", seriesHandler(provider))
 	return mux
 }
 

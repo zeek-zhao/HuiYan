@@ -19,7 +19,7 @@ AI 可在既定范围内自主做低风险、可逆的工程选择。默认采�
 
 - `scripts/dev.sh`：面向开发者的启动、停止、日志及状态命令。
 - `scripts/ci.sh`：CI/Jenkins 唯一顶层质量门禁入口，按顺序调用独立检查脚本。
-- `scripts/check-api.sh`、`check-web.sh`、`check-shell.sh`、`check-docker.sh`、`check-review.sh`：单一职责检查，可独立运行；不得反向调用顶层入口形成递归。
+- `scripts/check-api.sh`、`check-web.sh`、`check-shell.sh`、`check-docker.sh`、`check-e2e.sh`、`check-review.sh`：单一职责检查，可独立运行；不得反向调用顶层入口形成递归。
 - `scripts/lib/`：仅存储被多个脚本复用且有明确契约的辅助函数。
 - `docs/记录/迭代变更记录.md`：进度、验证、审查、提交的事实记录。
 - `docs/调试/AI调试笔记.md`：有复用价值的失败诊断、根因和解决办法。

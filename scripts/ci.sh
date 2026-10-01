@@ -25,5 +25,6 @@ require_docker
 "$PROJECT_ROOT/scripts/check-api.sh"
 "$PROJECT_ROOT/scripts/check-web.sh"
 "$PROJECT_ROOT/scripts/check-docker.sh"
+"$PROJECT_ROOT/scripts/check-e2e.sh"
 "$PROJECT_ROOT/scripts/check-review.sh"
 printf '所有质量门禁通过。\n'

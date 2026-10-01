@@ -4,6 +4,8 @@ WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 COPY web/ ./
+RUN npm run format:check
+RUN npm run typecheck:e2e
 RUN npm run build
 
 FROM nginx:1.29.0-alpine

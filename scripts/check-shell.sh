@@ -17,5 +17,6 @@ docker run --rm \
 	/scripts/check-shell.sh \
 	/scripts/check-review.sh \
 	/scripts/check-docker.sh \
+	/scripts/check-e2e.sh \
 	/scripts/ci.sh \
 	/scripts/lib/common.sh
